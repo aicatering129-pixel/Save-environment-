@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Environment Saver | GreenRise</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#0b0b0b;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    :root{
+      --bg:#0b0b0b;
+      --primary:#00ff88;
+      --secondary:#00bfff;
+      --glass:rgba(255,255,255,0.08);
+      --border:rgba(255,255,255,0.12);
+    }
+
+    header{
+      padding:40px 20px;
+      text-align:center;
+      background:linear-gradient(135deg,#001a11,#001f2d);
+      border-bottom:1px solid var(--border);
+    }
+
+    header h1{
+      font-size:3rem;
+      color:var(--primary);
+      text-shadow:0 0 20px var(--primary);
+    }
+
+    header p{
+      margin-top:10px;
+      color:#ccc;
+      font-size:1.1rem;
+    }
+
+    .hero{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:20px;
+      padding:40px 20px;
+    }
+
+    .glass-card{
+      background:var(--glass);
+      border:1px solid var(--border);
+      backdrop-filter:blur(12px);
+      border-radius:22px;
+      padding:25px;
+      width:320px;
+      transition:0.3s ease;
+      box-shadow:0 0 25px rgba(0,255,136,0.08);
+    }
+
+    .glass-card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 0 30px rgba(0,255,136,0.25);
+    }
+
+    .glass-card h2{
+      color:var(--primary);
+      margin-bottom:15px;
+    }
+
+    .glass-card ul{
+      padding-left:20px;
+    }
+
+    .glass-card li{
+      margin-bottom:10px;
+      color:#ddd;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-top:40px;
+      margin-bottom:25px;
+      font-size:2rem;
+      color:var(--secondary);
+      text-shadow:0 0 15px var(--secondary);
+    }
+
+    .levels{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+      padding:20px;
+    }
+
+    .level-box{
+      background:linear-gradient(145deg,#111,#181818);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:20px;
+      padding:20px;
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .level-box:hover{
+      transform:scale(1.04);
+      border-color:var(--primary);
+    }
+
+    .level-box h3{
+      color:var(--primary);
+      margin-bottom:10px;
+    }
+
+    .stats{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:20px;
+      padding:30px;
+    }
+
+    .stat{
+      width:220px;
+      background:rgba(0,255,136,0.08);
+      border-radius:18px;
+      padding:25px;
+      text-align:center;
+      border:1px solid rgba(0,255,136,0.15);
+    }
+
+    .stat h2{
+      color:var(--primary);
+      font-size:2rem;
+    }
+
+    .stat p{
+      color:#ccc;
+      margin-top:8px;
+    }
+
+    .leaderboard{
+      padding:30px;
+    }
+
+    .leaderboard-table{
+      width:100%;
+      border-collapse:collapse;
+      overflow:hidden;
+      border-radius:20px;
+    }
+
+    .leaderboard-table th,
+    .leaderboard-table td{
+      padding:16px;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      text-align:left;
+    }
+
+    .leaderboard-table th{
+      background:#111;
+      color:var(--primary);
+    }
+
+    .leaderboard-table tr:hover{
+      background:rgba(255,255,255,0.03);
+    }
+
+    .cta{
+      text-align:center;
+      padding:50px 20px;
+    }
+
+    .cta button{
+      padding:16px 35px;
+      border:none;
+      border-radius:50px;
+      background:linear-gradient(90deg,var(--primary),var(--secondary));
+      color:black;
+      font-weight:bold;
+      font-size:1rem;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 0 20px rgba(0,255,136,0.4);
+    }
+
+    .cta button:hover{
+      transform:scale(1.08);
+    }
+
+    footer{
+      padding:25px;
+      text-align:center;
+      color:#777;
+      border-top:1px solid rgba(255,255,255,0.08);
+      margin-top:40px;
+    }
+
+    .badge{
+      display:inline-block;
+      background:rgba(0,255,136,0.12);
+      border:1px solid rgba(0,255,136,0.2);
+      color:var(--primary);
+      padding:8px 16px;
+      margin:8px;
+      border-radius:50px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>🌱 Environment Saver</h1>
+    <p>Clean. Plant. Earn. Change India.</p>
+  </header>
+
+  <section class="hero">
+
+    <div class="glass-card">
+      <h2>🌍 Global Impact</h2>
+      <ul>
+        <li>Recycling missions worldwide</li>
+        <li>Water planting campaigns</li>
+        <li>Country eco battles</li>
+        <li>Permanent climate tracking</li>
+      </ul>
+    </div>
+
+    <div class="glass-card">
+      <h2>🏙️ City & State Levels</h2>
+      <ul>
+        <li>State leaderboards</li>
+        <li>City cleanup rankings</li>
+        <li>Community eco missions</li>
+        <li>Local recycling zones</li>
+      </ul>
+    </div>
+
+    <div class="glass-card">
+      <h2>🎮 Gamified System</h2>
+      <ul>
+        <li>XP & Levels</li>
+        <li>Daily/Weekly Rewards</li>
+        <li>Eco Coins</li>
+        <li>Achievement Badges</li>
+      </ul>
+    </div>
+
+  </section>
+
+  <h2 class="section-title">♻️ Eco Levels</h2>
+
+  <section class="levels">
+
+    <div class="level-box">
+      <h3>Daily</h3>
+      <p>Complete cleanup missions every day.</p>
+    </div>
+
+    <div class="level-box">
+      <h3>Weekly</h3>
+      <p>Weekly recycling and planting goals.</p>
+    </div>
+
+    <div class="level-box">
+      <h3>Monthly</h3>
+      <p>Monthly eco challenge rankings.</p>
+    </div>
+
+    <div class="level-box">
+      <h3>Yearly</h3>
+      <p>Annual global impact tracking.</p>
+    </div>
+
+    <div class="level-box">
+      <h3>Permanent</h3>
+      <p>Lifetime contribution leaderboard.</p>
+    </div>
+
+  </section>
+
+  <h2 class="section-title">📊 Live Impact Stats</h2>
+
+  <section class="stats">
+
+    <div class="stat">
+      <h2>12K+</h2>
+      <p>Trees Planted</p>
+    </div>
+
+    <div class="stat">
+      <h2>30 Tons</h2>
+      <p>Waste Recycled</p>
+    </div>
+
+    <div class="stat">
+      <h2>250+</h2>
+      <p>Cities Active</p>
+    </div>
+
+    <div class="stat">
+      <h2>1M+</h2>
+      <p>CO₂ Saved</p>
+    </div>
+
+  </section>
+
+  <h2 class="section-title">🏆 Leaderboard</h2>
+
+  <section class="leaderboard">
+
+    <table class="leaderboard-table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>User</th>
+          <th>Mission Points</th>
+          <th>Country</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <td>#1</td>
+          <td>Green Warrior</td>
+          <td>98,200</td>
+          <td>India</td>
+        </tr>
+
+        <tr>
+          <td>#2</td>
+          <td>Tree Guardian</td>
+          <td>87,100</td>
+          <td>Japan</td>
+        </tr>
+
+        <tr>
+          <td>#3</td>
+          <td>Eco Hero</td>
+          <td>79,400</td>
+          <td>Brazil</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </section>
+
+  <h2 class="section-title">🎖️ Rewards & Badges</h2>
+
+  <div style="text-align:center; padding:20px;">
+    <span class="badge">Street Hero</span>
+    <span class="badge">Green Warrior</span>
+    <span class="badge">Tree Guardian</span>
+    <span class="badge">Plastic Hunter</span>
+    <span class="badge">City Champion</span>
+  </div>
+
+  <section class="cta">
+    <button>🚀 Start Mission</button>
+  </section>
+
+  <footer>
+    © 2026 Environment Saver / GreenRise — Save Nature Together
+  </footer>
+
+</body>
+</html>
